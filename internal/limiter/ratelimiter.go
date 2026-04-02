@@ -57,7 +57,7 @@ func (rl *RateLimiter) Middleware(next http.Handler) http.Handler {
 		// Execute Lua script natively using the payload and request context
 		result, err := atomicFixedWindow.Run(r.Context(), rl.client, []string{key}, rl.limit, rl.window).Result()
 		if err != nil {
-			// Fail-open or hard fail dependent on SLA rules. 
+			// Fail-open or hard fail dependent on SLA rules.
 			// Let's hard fail for strict predictability on internal errors.
 			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 			return
